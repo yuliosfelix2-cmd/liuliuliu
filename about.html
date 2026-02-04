@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IU - Singer Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --baby-pink: #f8c8dc;
+            --light-pink: #f9e0ed;
+            --dark-pink: #e75480;
+            --text-color: #333;
+            --white: #fff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-pink);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-pink);
+        }
+        
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--dark-pink) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-color) !important;
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--dark-pink) !important;
+        }
+        
+        .about-section {
+            padding: 150px 0 80px;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--dark-pink);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .about-image {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transform: rotate(-2deg);
+        }
+        
+        .about-image img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        /* Simplified Timeline */
+        .timeline-simple {
+            margin: 50px 0;
+        }
+        
+        .timeline-item-simple {
+            margin-bottom: 40px;
+        }
+        
+        .timeline-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+        
+        .timeline-year {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content {
+            background-color: var(--light-pink);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--dark-pink);
+        }
+        
+        .awards-section {
+            background-color: var(--baby-pink);
+            padding: 80px 0;
+        }
+        
+        .award-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid var(--baby-pink);
+        }
+        
+        .award-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s;
+        }
+        
+        .award-icon {
+            font-size: 3rem;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--dark-pink);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d1436f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.3);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--baby-pink);
+            color: var(--dark-pink);
+            border-radius: 50%;
+            margin: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--dark-pink);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .footer {
+            background-color: var(--dark-pink);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: white;
+        }
+        
+        /* Transisi */
+        img, .award-card, .btn-primary, .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 150px 0 50px;
+            }
+            
+            .about-image img {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-music me-2"></i>IU
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h1 class="section-title">About IU</h1>
+            
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 about-image">
+                    <img src="img/iu2.png" alt="IU Performing">
+                </div>
+                <div class="col-lg-6">
+                    <h2>The Nation's Sweetheart</h2>
+                    <p>
+                        Lee Ji-eun, known professionally as IU, is a South Korean singer-songwriter, 
+                        actress, and host. She signed with Kakao M (formerly LOEN Entertainment) in 2007 
+                        as a trainee and debuted as a singer at the age of fifteen with her album 
+                        <em>Lost and Found</em>.
+                    </p>
+                    <p>
+                        IU has established herself as one of the most influential and successful 
+                        solo artists in the Korean music industry. With her distinctive voice, 
+                        songwriting skills, and versatile performances, she has earned the nickname 
+                        "Nation's Sweetheart" and "Queen of K-pop".
+                    </p>
+                    <p>
+                         Beyond music, IU has built an impressive acting career, earning critical 
+                         acclaim for her roles in television dramas. Her performance in "My Mister" 
+                        (2018) received particular praise for its emotional depth and complexity, 
+                         while her leading role in "Hotel del Luna" (2019) showcased her ability to 
+                         carry a major production with charisma and nuance.
+                    </p>
+                    <p>
+                        This dual success in both music and acting is rare in the entertainment 
+                         industry, demonstrating IU's exceptional talent and work ethic. She has 
+                         become a role model for aspiring artists, proving that dedication and 
+                        authenticity can lead to lasting success across multiple creative fields.
+                    </p>
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-5">Career Milestones</h3>
+            
+            <!-- Simplified Timeline -->
+            <div class="row timeline-simple">
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/iu debut.jpg" class="timeline-img" alt="IU Debut">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-content">
+                        <h4>Debut Era</h4>
+                        <p>Released debut mini-album "Lost and Found" at age 15. Started her journey in the K-pop industry as a teenage singer.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/iudebut.png" class="timeline-img" alt="IU Breakthrough">
+                    <div class="timeline-year">2010-2011</div>
+                    <div class="timeline-content">
+                        <h4>Breakthrough Success</h4>
+                        <p>"Good Day" became a massive hit. Made acting debut in "Dream High" and released successful album "Last Fantasy".</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/modern time.webp" class="timeline-img" alt="IU Artistic Growth">
+                    <div class="timeline-year">2013-2017</div>
+                    <div class="timeline-content">
+                        <h4>Artistic Growth</h4>
+                        <p>Released critically acclaimed albums "Modern Times", "Chat-shire", and "Palette" showcasing artistic maturity and growth.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/my mister.jpeg" class="timeline-img" alt="IU Acting Success">
+                    <div class="timeline-year">2018-2019</div>
+                    <div class="timeline-content">
+                        <h4>Acting Recognition</h4>
+                        <p>Received critical acclaim for roles in "My Mister" and "Hotel del Luna", winning multiple acting awards and recognition.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/pieces.jpeg" class="timeline-img" alt="IU Recent Work">
+                    <div class="timeline-year">2020-2023</div>
+                    <div class="timeline-content">
+                        <h4>Continued Success</h4>
+                        <p>Released successful albums "Lilac" and "Pieces", maintaining her status as one of Korea's top artists.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 timeline-item-simple">
+                    <img src="img/seoul awards.webp" class="timeline-img" alt="IU Awards">
+                    <div class="timeline-year">Achievements</div>
+                    <div class="timeline-content">
+                        <h4>Major Awards</h4>
+                        <p>Over 100 awards including Melon Music Awards, Golden Disc Awards, Mnet Asian Music Awards, and Seoul Music Awards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards-section">
+        <div class="container">
+            <h2 class="section-title">Major Awards & Recognition</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="award-card">
+                        <div class="award-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4>Melon Music Awards</h4>
+                        <p>12 wins including Artist of the Year and Album of the Year</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="award-card">
+                        <div class="award-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Golden Disc Awards</h4>
+                        <p>8 wins including Digital Daesang and Disk Bonsang</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="award-card">
+                        <div class="award-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Mnet Asian Music Awards</h4>
+                        <p>6 wins including Best Female Artist and Song of the Year</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="award-card">
+                        <div class="award-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h4>Seoul Music Awards</h4>
+                        <p>5 wins including Bonsang Awards and Popularity Award</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="portfolio.html" class="btn btn-primary btn-lg">View My Work</a>
+                <a href="contact.html" class="btn btn-outline-dark btn-lg ms-3">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-icons">
+                <a href="#" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-spotify"></i>
+                </a>
+            </div>
+            <p class="mt-3">© 2023 IU (Lee Ji-eun). All rights reserved.</p>
+            <p class="mb-0">This is a fan-made portfolio website for demonstration purposes.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white', 'shadow');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow');
+            }
+        });
+        
+        // Set active nav link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
